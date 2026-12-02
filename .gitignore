@@ -1,0 +1,17 @@
+# Not published
+_old_draft_v1/
+_drafts/
+_tools/
+Thumbs.db
+desktop.ini
+
+# Original logo files: the page uses the uniform versions in img/tiles/
+img/azzoaglio.jpg
+img/bocconi.webp
+img/bsai.jpg
+img/centralesupelec.webp
+img/essec.png
+img/liceo-peano.jpg
+img/lund.png
+img/polar-bear.png
+img/st-louis-park.png

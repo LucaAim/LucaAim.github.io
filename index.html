@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Luca Aimo</title>
+  <meta name="description" content="Luca Aimo — MSc student in Data Science & Business Analytics at ESSEC & CentraleSupélec.">
+  <!-- Apply the saved light/dark choice before the page draws (dark by default) -->
+  <script>document.documentElement.dataset.theme = localStorage.getItem('theme') || 'dark';</script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23121619'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='26' font-weight='700' fill='%234fb3e8' text-anchor='middle'%3ELA%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+  <!-- Colour emoji font, used only for the flags (Windows can't show flag emoji by itself) -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&display=swap" rel="stylesheet">
+  <!-- Icons (Font Awesome). Browse free icons at https://fontawesome.com/search?ic=free -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <!-- Map library (Leaflet) for the map in the Contact section -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!--
+  HOW TO EDIT THIS PAGE
+  - All the text is in this file: change the words between the tags, save, refresh the browser.
+  - Colours and fonts are set at the top of style.css.
+-->
+
+<!-- ================= TOP BAR ================= -->
+<header class="topbar">
+  <nav class="wrap nav">
+    <a class="logo" href="#about">luca</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#journey">Journey</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="theme-toggle" type="button" aria-label="Switch light/dark mode">
+      <i class="fas fa-moon"></i>
+    </button>
+  </nav>
+</header>
+
+<!-- ================= CITY PANELS =================
+     Two decorative photo panels in the empty space beside the page (wide screens only).
+     They stay fixed; as you scroll, new cities slide in from the left:
+     left  Paris -> Lund -> Cuneo,  right  Milan -> Valencia -> Minneapolis (alternating left/right).
+     Photos live in img/cities/ (tall crops, made by _tools/upscale_ai.py). data-step = order in which a slide enters. -->
+<div class="city-rail left" aria-hidden="true">
+  <figure class="city-slide is-base">
+    <img src="img/cities/paris.jpg" alt="">
+  </figure>
+  <figure class="city-slide" data-step="1">
+    <img src="img/cities/lund.jpg" alt="">
+  </figure>
+  <figure class="city-slide" data-step="3">
+    <img src="img/cities/cuneo.jpg" alt="">
+  </figure>
+</div>
+<div class="city-rail right" aria-hidden="true">
+  <figure class="city-slide is-base">
+    <img src="img/cities/milan.jpg" alt="">
+  </figure>
+  <figure class="city-slide" data-step="2">
+    <img src="img/cities/valencia.jpg" alt="">
+  </figure>
+  <figure class="city-slide" data-step="4">
+    <img src="img/cities/minneapolis.jpg" alt="">
+  </figure>
+</div>
+
+<main class="wrap">
+
+  <!-- ================= ABOUT ================= -->
+  <section id="about" class="hero">
+    <div class="profile">
+      <img class="avatar" src="photo.jpg" alt="Portrait of Luca Aimo" width="210" height="210">
+      <ul class="socials">
+        <li><a href="#contact" aria-label="Contact form"><i class="fas fa-envelope"></i></a></li>
+        <li><a href="https://www.linkedin.com/in/luca-aimo-/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a></li>
+        <!-- Once you have a GitHub account, remove the arrows around this line and put your username:
+        <li><a href="https://github.com/YOUR-USERNAME" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a></li>
+        -->
+      </ul>
+    </div>
+
+    <div class="bio">
+      <span class="kicker">MSc Data Science &amp; Business Analytics</span>
+      <h1 class="display">Hey, <em>I'm Luca.</em></h1>
+      <p class="affil">
+        <a href="https://www.essec.edu/en/" target="_blank" rel="noopener">ESSEC Business School</a>
+        <span class="sep">&amp;</span>
+        <a href="https://www.centralesupelec.fr/" target="_blank" rel="noopener">CentraleSupélec</a>
+        <span class="sep">·</span> Paris
+      </p>
+      <p>
+        I'm an MSc student in Data Science &amp; Business Analytics and a recipient of the
+        ESSEC Excellence Scholarship. Before Paris, I completed a BSc in International Economics
+        and Finance at <a href="https://www.unibocconi.it/en" target="_blank" rel="noopener">Bocconi University</a>,
+        with an Erasmus semester at <a href="https://www.lunduniversity.lu.se/" target="_blank" rel="noopener">Lund University</a>.
+      </p>
+      <p>
+        My work sits between finance and data: internships in trade finance and data analysis,
+        an econometric thesis on EU wine exports, and the presidency of Bocconi's largest
+        alternative-investments student association.
+      </p>
+      <p>
+        I try to bring a <strong>builder approach</strong> to every project.
+        I like understanding things in depth, being direct, taking ownership and working hands-on.
+      </p>
+    </div>
+  </section>
+
+  <!-- Interests + Education -->
+  <section class="bento-2">
+    <div class="card interests-card">
+      <h3 class="card-title"><i class="fas fa-lightbulb"></i> Interests</h3>
+      <!-- The list stretches to fill the box: each interest gets an equal share of the height -->
+      <ul class="interests">
+        <li>Modelling data and building pipelines</li>
+        <li>Forecasting with statistical models</li>
+        <li>Data processing as a decision tool</li>
+        <li>Economic History</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 class="card-title"><i class="fas fa-graduation-cap"></i> Education</h3>
+      <ul class="edu">
+        <li>
+          <p class="course">MSc in Data Science &amp; Business Analytics <span class="year">2028</span></p>
+          <p class="inst">ESSEC Business School &amp; CentraleSupélec</p>
+        </li>
+        <li>
+          <p class="course">BSc in International Economics &amp; Finance <span class="year">2026</span></p>
+          <p class="inst">Bocconi University</p>
+        </li>
+        <li>
+          <p class="course">Erasmus Exchange <span class="year">2025</span></p>
+          <p class="inst">Lund University</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= SKILLS ================= -->
+  <section id="skills" class="section">
+    <span class="kicker">Toolbox</span>
+    <h2 class="section-title">Skills</h2>
+    <!-- Each card: icon + title, then a short list of specific skills -->
+    <h3 class="skill-group">Data science <span>ESSEC &amp; CentraleSupélec</span></h3>
+    <div class="skill-grid three">
+      <div class="card skill">
+        <div class="skill-head"><i class="fas fa-brain"></i><div><h3>Machine Learning</h3></div></div>
+        <ul class="chips"><li>Regression &amp; classification</li><li>Trees &amp; ensembles</li><li>Clustering &amp; PCA</li></ul>
+      </div>
+      <div class="card skill">
+        <div class="skill-head"><i class="fab fa-python"></i><div><h3>Python</h3></div></div>
+        <ul class="chips"><li>NumPy &amp; pandas</li><li>Data visualisation</li><li>Object-oriented programming</li><li>Data structures &amp; algorithms</li></ul>
+      </div>
+      <div class="card skill">
+        <div class="skill-head"><i class="fas fa-database"></i><div><h3>SQL &amp; Databases</h3></div></div>
+        <ul class="chips"><li>PostgreSQL</li><li>ER modelling</li><li>Normalisation</li></ul>
+      </div>
+    </div>
+
+    <h3 class="skill-group">Finance &amp; economics <span>Bocconi University</span></h3>
+    <div class="skill-grid">
+      <div class="card skill">
+        <div class="skill-head"><i class="fas fa-chart-line"></i><div><h3>Econometrics</h3></div></div>
+        <ul class="chips"><li>Panel data</li><li>Fixed effects</li><li>Gravity models (PPML)</li></ul>
+      </div>
+      <div class="card skill">
+        <div class="skill-head"><i class="fas fa-coins"></i><div><h3>Corporate Finance</h3></div></div>
+        <ul class="chips"><li>DCF valuation</li><li>Equity research</li><li>Excel modelling</li><li>Bloomberg certified</li></ul>
+      </div>
+    </div>
+
+    <div class="card lang-strip">
+      <div class="skill-head"><i class="fas fa-language"></i><div><h3>Languages</h3></div></div>
+      <ul class="langs">
+        <li><strong>Italian</strong> Native</li>
+        <li><strong>English</strong> C1 (IELTS 8.0)</li>
+        <li><strong>French</strong> B2 (BAC)</li>
+        <li><strong>Spanish</strong> B2 (DELE)</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= JOURNEY (timeline, told as a story) =================
+       Logos live in the img/ folder. A white tile is drawn behind each one so they
+       stay readable in dark mode; add class "full" for logos that are a filled square.
+       Each step: date, a short title, the place, then one or two sentences (class "t-story"). -->
+  <section id="journey" class="section">
+    <span class="kicker">Get to know me</span>
+    <h2 class="section-title">My journey</h2>
+
+    <div class="timeline">
+      <h3 class="chapter">The story so far</h3>
+
+      <article class="t-item">
+        <div class="t-logos">
+          <div class="t-icon logo"><img src="img/tiles/essec.png" alt="ESSEC Business School logo"></div>
+          <div class="t-icon logo"><img src="img/tiles/centralesupelec.png" alt="CentraleSupélec logo"></div>
+        </div>
+        <div>
+          <p class="t-date now">Sep 2026 – Jul 2028</p>
+          <h4 class="t-title">Data Science in Paris <span class="flag" title="France">🇫🇷</span></h4>
+          <p class="t-sub"><a href="https://www.essec.edu/en/program/mscs/master-data-sciences-business-analytics/" target="_blank" rel="noopener">ESSEC Business School &amp; CentraleSupélec</a><span><i class="fas fa-location-dot"></i> Paris, France</span></p>
+          <p class="t-story">Eventually, I came to Paris for the MSc in Data Science &amp; Business Analytics, to build the hard skills and domain knowledge that turn my journey so far into a career. I'm very grateful to both schools, especially to ESSEC for its Excellence Scholarship.</p>
+        </div>
+      </article>
+
+      <article class="t-item t-parent">
+        <div class="t-icon logo"><img src="img/tiles/bocconi.png" alt="Bocconi University logo"></div>
+        <div>
+          <p class="t-date">Sep 2023 – Jul 2026</p>
+          <h4 class="t-title">Finance &amp; Economics in Milan <span class="flag" title="Italy">🇮🇹</span></h4>
+          <p class="t-sub"><a href="https://www.unibocconi.it/en" target="_blank" rel="noopener">Bocconi University</a><span><i class="fas fa-location-dot"></i> Milan, Italy</span></p>
+          <p class="t-story">Then I moved to Milan for a BSc in International Economics and Finance (105/110), majoring in Finance. I grew fond of Statistics and closed this chapter with a thesis on EU wine exports, awarded full marks.</p>
+        </div>
+      </article>
+
+      <article class="t-item t-child">
+        <div class="t-icon logo"><img src="img/tiles/lund.png" alt="Lund University logo"></div>
+        <div>
+          <p class="t-date">Sep 2025 – Jan 2026</p>
+          <h4 class="t-title">An Erasmus semester in Scandinavia <span class="flag" title="Sweden">🇸🇪</span></h4>
+          <p class="t-sub"><a href="https://www.lunduniversity.lu.se/" target="_blank" rel="noopener">Lund University</a><span><i class="fas fa-location-dot"></i> Lund, Sweden</span></p>
+          <p class="t-story">In my last year at Bocconi, I went on Erasmus exchange to Lund University to discover the Scandinavian lifestyle.</p>
+        </div>
+      </article>
+
+      <article class="t-item t-parent">
+        <div class="t-icon logo"><img src="img/tiles/liceo-peano.png" alt="Liceo Scientifico G. Peano logo"></div>
+        <div>
+          <p class="t-date">Sep 2018 – Jun 2023</p>
+          <h4 class="t-title">The Italo-French ESABAC diploma <span class="flag" title="Italy">🇮🇹</span> <span class="flag" title="France">🇫🇷</span></h4>
+          <p class="t-sub"><a href="https://liceocuneo.it/" target="_blank" rel="noopener">Liceo Scientifico G. Peano</a><span><i class="fas fa-location-dot"></i> Cuneo, Italy</span></p>
+          <p class="t-story">At the scientific high school in Cuneo, I earned my diploma (91/100) together with the French Baccalauréat. These years made me love maths and physics as much as the humanities, especially French literature, philosophy and history.</p>
+        </div>
+      </article>
+
+      <article class="t-item t-child">
+        <div class="t-logos">
+          <div class="t-icon logo"><img src="img/tiles/st-louis-park.png" alt="St. Louis Park High School logo"></div>
+          <div class="t-icon logo"><img src="img/tiles/polar-bear.png" alt="Polar bear logo"></div>
+        </div>
+        <div>
+          <p class="t-date">Jan 2022 – Jun 2022</p>
+          <h4 class="t-title">Falling for the Midwest <span class="flag" title="United States">🇺🇸</span></h4>
+          <p class="t-sub"><a href="https://hs.slpschools.org/" target="_blank" rel="noopener">St. Louis Park High School</a><span><i class="fas fa-location-dot"></i> Minneapolis, USA</span></p>
+          <p class="t-story">Right after COVID, I had the chance to move to Minneapolis and live there for a semester. That's where I discovered the Midwest, and truly fell in love with it.</p>
+        </div>
+      </article>
+
+      <h3 class="chapter">Internships</h3>
+
+      <article class="t-item">
+        <div class="t-icon logo"><img src="img/tiles/azzoaglio.png" alt="Banco di Credito P. Azzoaglio logo"></div>
+        <div>
+          <p class="t-date">Jul 2025 – Aug 2025</p>
+          <h4 class="t-title">Trade Finance · Summer Analyst Intern</h4>
+          <p class="t-sub"><a href="https://www.azzoaglio.it/" target="_blank" rel="noopener">Banco di Credito P. Azzoaglio</a><span><i class="fas fa-location-dot"></i> Ceva, Italy</span></p>
+          <ul class="t-desc">
+            <li>Drafted 10+ letters of credit and worked on Cash Against Documents transactions.</li>
+            <li>Managed foreign-currency liquidity, trading directly with a partner bank's FX dealing desk.</li>
+            <li>Supported an import-financing facility from origination to structuring, including on-site due diligence.</li>
+            <li>Produced reports on credit flows and operational workload to support management decisions.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="t-item">
+        <div class="t-icon t-icon-white"><i class="fas fa-bolt"></i></div>
+        <div>
+          <p class="t-date">Jul 2024 – Sep 2024</p>
+          <h4 class="t-title">Analyst Intern</h4>
+          <p class="t-sub"><span class="org">Ecoenergia Cuneo</span><span><i class="fas fa-location-dot"></i> Cuneo, Italy</span></p>
+          <ul class="t-desc">
+            <li>Analysed several years of production data and forecast output volumes and value of production.</li>
+            <li>Supported the plant's efficiency analysis and the maintenance of its debris-removal infrastructure.</li>
+          </ul>
+        </div>
+      </article>
+
+      <h3 class="chapter">Student associations</h3>
+
+      <article class="t-item">
+        <div class="t-icon logo"><img src="img/tiles/bsai.png" alt="BSAI logo"></div>
+        <div>
+          <p class="t-date">Jan 2025 – Jul 2026</p>
+          <h4 class="t-title">President · previously Board Member &amp; Media Division founder</h4>
+          <p class="t-sub"><a href="https://bsai.it/" target="_blank" rel="noopener">Bocconi Students for Alternative Investments</a><span><i class="fas fa-location-dot"></i> Milan, Italy</span></p>
+          <ul class="t-desc">
+            <li>Led Bocconi's largest alternative-investments association: 70+ members across 8 divisions.</li>
+            <li>Founded and staffed the Media Division from scratch.</li>
+            <li>Organised and co-moderated an infrastructure-investing panel with five Italian fund managers (100+ attendees).</li>
+            <li>Reviewed analysts' equity research, deal analyses and DCF valuations before release.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="t-item">
+        <!-- Redrawn BOSDIC logo (img/bosdic.svg, tile in img/tiles/) -->
+        <div class="t-icon logo"><img src="img/tiles/bosdic.png" alt="BOSDIC logo"></div>
+        <div>
+          <p class="t-date">Jan 2025 – Jul 2026</p>
+          <h4 class="t-title">Event Division Associate</h4>
+          <p class="t-sub"><a href="https://bosdic.it/" target="_blank" rel="noopener">Bocconi Students for Diplomacy and International Cooperation</a><span><i class="fas fa-location-dot"></i> Milan, Italy</span></p>
+          <ul class="t-desc">
+            <li>Co-organised <em>ASEAN Horizons 2026</em>, a conference on EU–ASEAN geoeconomics (80+ attendees).</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= PROJECTS ================= -->
+  <section id="projects" class="section">
+    <span class="kicker">Selected work</span>
+    <h2 class="section-title">Projects</h2>
+
+    <!-- Featured projects: wide cards with a screenshot (the images are loaded from the GitHub repositories) -->
+    <article class="card project featured">
+      <a class="featured-shot" href="https://lucaaim.github.io/Monte-Carlo-for-2D-and-3D-Integrals/" target="_blank" rel="noopener" aria-label="Open the Monte Carlo integration app">
+        <img src="img/projects/monte-carlo.jpg"
+             alt="Monte Carlo estimate of the volume under 4 − x² − y², next to the exact value" loading="lazy">
+      </a>
+      <div class="featured-body">
+        <p class="meta">Personal project <span class="sep"></span> 2026 <span class="sep"></span> <em>Numerical Integration Tool</em></p>
+        <h3>Monte Carlo vs exact integration</h3>
+        <p>Type any function on a calculator keypad and compare its exact integral, the area in 2D or the volume
+          in 3D, with a Monte Carlo estimate, shown step by step.</p>
+        <p>Each run gives the estimate's standard error and 95% interval, which shrink as more random points
+          are thrown. The Python maths (SymPy, SciPy, NumPy) runs entirely in the browser.</p>
+        <ul class="tags"><li>Python</li><li>Monte Carlo simulation</li><li>SymPy &amp; SciPy</li><li>Pyodide</li></ul>
+        <div class="project-links">
+          <a class="btn-send" href="https://lucaaim.github.io/Monte-Carlo-for-2D-and-3D-Integrals/" target="_blank" rel="noopener"><i class="fas fa-calculator"></i> Open the app</a>
+          <a class="btn-ghost" href="https://github.com/LucaAim/Monte-Carlo-for-2D-and-3D-Integrals" target="_blank" rel="noopener"><i class="fab fa-github"></i> Code on GitHub</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card project featured">
+      <a class="featured-shot" href="https://lucaaim.github.io/FXstimator/" target="_blank" rel="noopener" aria-label="Open the FXstimator app">
+        <img src="img/projects/fxstimator-cascade.jpg"
+             alt="FXstimator's answers: weekends 1.1× riskier, ±€257 swing while waiting, €247 saved by splitting" loading="lazy">
+      </a>
+      <div class="featured-body">
+        <p class="meta">Personal project <span class="sep"></span> 2026 <span class="sep"></span> <em>Foreign Exchange Tool</em></p>
+        <h3>FXstimator, the real cost of converting euros</h3>
+        <p>An app that shows what converting euros really costs, by provider, timing and how you split the amount,
+          built on 25+ years of official Banca d'Italia exchange rates.</p>
+        <p>See how splitting a conversion into tranches leaves the average unchanged but halves the worst case,
+          or how different provider mixes change the cost of your transactions.</p>
+        <ul class="tags"><li>Python</li><li>Streamlit</li><li>Data pipelines</li><li>Forecast evaluation</li></ul>
+        <div class="project-links">
+          <a class="btn-send" href="https://lucaaim.github.io/FXstimator/" target="_blank" rel="noopener"><i class="fas fa-chart-column"></i> Open the app</a>
+          <a class="btn-ghost" href="https://github.com/LucaAim/FXstimator" target="_blank" rel="noopener"><i class="fab fa-github"></i> Code on GitHub</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card project featured">
+      <a class="featured-shot" href="https://lucaaim.github.io/Minerva/" target="_blank" rel="noopener" aria-label="Open the MINERVA atlas">
+        <img src="https://raw.githubusercontent.com/LucaAim/Minerva/main/docs/screenshots/terminale-quadrante.png"
+             alt="MINERVA in 1282: every Italian region on one map, with one timeline lane per region" loading="lazy">
+      </a>
+      <div class="featured-body">
+        <p class="meta">Personal project <span class="sep"></span> 2026 <span class="sep"></span> <em>Economic history meets data</em></p>
+        <h3>MINERVA, an interactive atlas of Italian history</h3>
+        <p>An interactive atlas of all 20 Italian regions and Corsica, from 220 BC to 2026. One timeline drives
+          everything: move the year and every map, chart and list across ten views (cities, demography,
+          economy, power, trade networks and more) updates to that moment, side by side.</p>
+        <p>Built as a single self-contained web page in plain JavaScript, with no framework and no backend.</p>
+        <ul class="tags"><li>JavaScript</li><li>Interactive maps</li><li>Data visualisation</li><li>Economic history</li></ul>
+        <div class="project-links">
+          <a class="btn-send" href="https://lucaaim.github.io/Minerva/" target="_blank" rel="noopener"><i class="fas fa-map"></i> Explore the atlas</a>
+          <a class="btn-ghost" href="https://github.com/LucaAim/Minerva" target="_blank" rel="noopener"><i class="fab fa-github"></i> Code on GitHub</a>
+        </div>
+      </div>
+    </article>
+
+    <p class="soon after">More projects coming soon.</p>
+
+  </section>
+
+  <!-- ================= AWARDS ================= -->
+  <section id="awards" class="section">
+    <span class="kicker">Beyond the CV lines</span>
+    <h2 class="section-title">Awards &amp; more</h2>
+    <ul class="awards">
+      <li><i class="fas fa-trophy"></i><div><strong>2nd place</strong>, “IA × Justice” Hackathon by Microsoft, Paris</div></li>
+      <li><i class="fas fa-award"></i><div><strong>ESSEC Excellence Scholarship</strong>, merit-based award</div></li>
+      <li><i class="fas fa-scroll"></i><div><strong>Cherasco History Award</strong>, merit-based research scholarship (XX International edition)</div></li>
+      <li><i class="fas fa-user-ninja"></i><div><strong>Judo</strong>, 1st Dan black belt (FIJLKAM)</div></li>
+    </ul>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section id="contact" class="section contact">
+    <span class="kicker">Say hello</span>
+    <h2 class="section-title">Let's get in touch</h2>
+    <p class="lead">Always happy to talk about data, finance, or new opportunities.</p>
+
+    <div class="contact-layout">
+      <!-- Contact form. Messages are delivered to your inbox by Formspree (free plan, 50 a month),
+           so your email address never appears on the page. -->
+      <form class="card contact-form" action="https://formspree.io/f/xkjrdqwv" method="POST">
+        <label class="sr-only" for="cf-name">Name</label>
+        <input id="cf-name" type="text" name="name" placeholder="Name" autocomplete="name" required>
+        <label class="sr-only" for="cf-email">Email</label>
+        <input id="cf-email" type="email" name="email" placeholder="Email" autocomplete="email" required>
+        <label class="sr-only" for="cf-message">Message</label>
+        <textarea id="cf-message" name="message" rows="6" placeholder="Message" required></textarea>
+        <!-- Spam trap: real visitors never see or fill this field -->
+        <input type="text" name="_gotcha" class="sr-only" tabindex="-1" autocomplete="off">
+        <div class="form-footer">
+          <button type="submit" class="btn-send"><i class="fas fa-paper-plane"></i> Send</button>
+          <p class="form-status" role="status"></p>
+        </div>
+      </form>
+
+      <div class="contact-side">
+        <ul class="contact-info">
+          <li><i class="fab fa-linkedin"></i><a href="https://www.linkedin.com/in/luca-aimo-/" target="_blank" rel="noopener">linkedin.com/in/luca-aimo-</a></li>
+          <li><i class="fas fa-location-dot"></i><span>Paris, France</span></li>
+        </ul>
+        <div id="map" class="map" aria-label="Map of Paris"></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap footer">© 2026 Luca Aimo</footer>
+
+<script>
+  // Light/dark switch (remembers your choice)
+  const root = document.documentElement;
+  const toggle = document.querySelector('.theme-toggle');
+  const setIcon = () => toggle.innerHTML = root.dataset.theme === 'dark'
+    ? '<i class="fas fa-moon"></i>' : '<i class="fas fa-sun"></i>';
+  setIcon();
+  toggle.addEventListener('click', () => {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    localStorage.setItem('theme', root.dataset.theme);
+    setIcon();
+    setMapTiles();
+  });
+
+  // Map (OpenStreetMap, always light)
+  let map;
+  function setMapTiles() {}   // tiles follow the theme through CSS, nothing to swap
+  addEventListener('load', () => {
+    if (!window.L) return;
+    const cite = [48.8199, 2.3377];   // Cité Internationale Universitaire de Paris
+    map = L.map('map', { scrollWheelZoom: false }).setView(cite, 14);
+    // Esri street map: works whether the page is opened as a file, locally or online
+    // (OpenStreetMap's own servers block pages opened directly as a file)
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+      attribution: 'Tiles &copy; <a href="https://www.esri.com/">Esri</a>',
+      maxZoom: 19
+    }).addTo(map);
+    L.circleMarker(cite, { radius: 9, color: '#4fb3e8', weight: 3, fillColor: '#4fb3e8', fillOpacity: 0.35 })
+      .addTo(map).bindTooltip('Cité Internationale Universitaire de Paris', { permanent: true, direction: 'top', offset: [0, -10] });
+    // Keep the Cité in the middle if the map box changes size (fonts loading, phone rotation…)
+    new ResizeObserver(() => { map.invalidateSize(); map.setView(cite, map.getZoom(), { animate: false }); })
+      .observe(document.getElementById('map'));
+  });
+
+  // Contact form: send without leaving the page and show the result
+  const form = document.querySelector('.contact-form');
+  const status = form.querySelector('.form-status');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (form.action.includes('YOUR_FORM_ID')) {
+      status.textContent = 'The form is not connected yet.';
+      status.className = 'form-status error';
+      return;
+    }
+    status.textContent = 'Sending…';
+    status.className = 'form-status';
+    try {
+      const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+      if (!res.ok) throw new Error();
+      form.reset();
+      status.textContent = 'Thanks! Your message has been sent.';
+      status.className = 'form-status ok';
+    } catch {
+      status.textContent = 'Something went wrong. Please try again, or reach me on LinkedIn.';
+      status.className = 'form-status error';
+    }
+  });
+
+  // Highlight the menu item of the section currently on screen
+  const navLinks = [...document.querySelectorAll('.nav-links a')];
+  const sections = navLinks.map(a => document.querySelector(a.getAttribute('href')));
+  function spy() {
+    let current = sections[0];
+    for (const s of sections) if (s.getBoundingClientRect().top <= 140) current = s;
+    if (innerHeight + scrollY >= document.body.scrollHeight - 2) current = sections[sections.length - 1];
+    navLinks.forEach((a, i) => a.classList.toggle('active', sections[i] === current));
+  }
+  addEventListener('scroll', spy, { passive: true });
+  spy();
+
+  // City panels: the photos move only with the scroll position (never on a timer).
+  // Each entering slide has a window of the page's scroll progress (0 = top, 1 = bottom):
+  // step 1 Lund covers Paris (left), step 2 Valencia covers Milan (right),
+  // step 3 Cuneo covers Lund (left), step 4 Minneapolis covers Valencia (right).
+  // Phones & tablets: no photos.
+  (function cityPanels() {
+    const rails = [...document.querySelectorAll('.city-rail')];
+    if (!rails.length) return;
+    const windows = { 1: [0.08, 0.23], 2: [0.29, 0.44], 3: [0.50, 0.65], 4: [0.71, 0.86] };
+    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const clamp = v => Math.min(1, Math.max(0, v));
+    const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;   // smooth start and stop
+    const stepProgress = (step, p) => {
+      if (!step) return 1;                                   // base photos are always in place
+      const [a, b] = windows[step];
+      return ease(clamp((p - a) / (b - a)));
+    };
+    let current = 0, target = 0, frame = null;
+
+    function render(p) {
+      rails.forEach(rail => {
+        const dir = -1;                                          // every new photo enters from the left, on both panels
+        const list = [...rail.querySelectorAll('.city-slide')];
+        list.forEach((slide, i) => {
+          const inP = stepProgress(slide.dataset.step, p);       // how far this photo has slid in
+          const next = list[i + 1];
+          const outP = next ? stepProgress(next.dataset.step, p) : 0;   // how far the next one covers it
+          const x = dir * (1 - inP) * 101 - dir * outP * 24;     // covered photo drifts a little, for depth
+          slide.style.transform = `translate3d(${x.toFixed(3)}%,0,0) scale(${(1 - outP * 0.05).toFixed(4)})`;
+          slide.style.setProperty('--b', (1 - outP * 0.55).toFixed(3));
+          slide.style.visibility = inP <= 0 ? 'hidden' : 'visible';   // not yet entered: keep it out of the way
+        });
+      });
+    }
+    function readTarget() {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      target = max > 0 ? clamp(scrollY / max) : 0;
+    }
+    function tick() {
+      const d = target - current;
+      current = reduceMotion || Math.abs(d) < 0.0004 ? target : current + d * 0.16;   // gentle follow, stops with the scroll
+      render(current);
+      frame = current !== target ? requestAnimationFrame(tick) : null;
+    }
+    function onScroll() {
+      if (rails.every(r => getComputedStyle(r).display === 'none')) return;   // no panel shown at this size
+      readTarget();
+      if (document.hidden) { current = target; render(current); return; }   // background tab: no animation, just be right
+      if (!frame) frame = requestAnimationFrame(tick);
+    }
+    addEventListener('scroll', onScroll, { passive: true });
+    addEventListener('resize', onScroll);
+    readTarget(); current = target; render(current);
+  })();
+</script>
+</body>
+</html>
