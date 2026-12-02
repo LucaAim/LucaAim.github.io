@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#4a2a6a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Redrawn BOSDIC mark: globe inside a ring of connected nodes. Replace with the official file if you have it. -->
+  <!-- ring segments between the 8 nodes -->
+  <path d="M86.6 46 L80.6 25.9 M74.1 21.4 L53.9 13.4 M46.1 13.4 L25.9 21.4 M19.4 25.9 L13.4 46 M13.4 54 L19.4 74.1 M25.9 78.6 L46.1 86.6 M53.9 86.6 L74.1 78.6 M80.6 74.1 L86.6 54"/>
+  <!-- nodes -->
+  <g fill="#fff">
+    <circle cx="90" cy="50" r="4"/><circle cx="78.3" cy="21.7" r="4"/><circle cx="50" cy="10" r="4"/><circle cx="21.7" cy="21.7" r="4"/>
+    <circle cx="10" cy="50" r="4"/><circle cx="21.7" cy="78.3" r="4"/><circle cx="50" cy="90" r="4"/><circle cx="78.3" cy="78.3" r="4"/>
+  </g>
+  <!-- globe -->
+  <circle cx="50" cy="50" r="24"/>
+  <ellipse cx="50" cy="50" rx="11" ry="24"/>
+  <path d="M50 26 V74 M26 50 H74 M29.2 38 H70.8 M29.2 62 H70.8"/>
+</svg>
